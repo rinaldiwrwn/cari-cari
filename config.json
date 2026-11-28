@@ -2639,5 +2639,23 @@
       "バックル",
       "buckle"
     ]
+  },
+  "paypay": {
+    "_info": "PayPay Fleamarket memakai keyword, harga, kondisi dan filter judul yang sama dengan Mercari. watchCategories = jam tangan pria/wanita; bandCategories + bandTitle = tali/buckle hanya jika judul menyebut buckle atau bracelet",
+    "enabled": true,
+    "watchCategories": [
+      "5192",
+      "5190"
+    ],
+    "bandCategories": [
+      "1649"
+    ],
+    "bandTitle": [
+      "尾錠",
+      "バックル",
+      "buckle",
+      "ブレス",
+      "bracelet"
+    ]
   }
 }

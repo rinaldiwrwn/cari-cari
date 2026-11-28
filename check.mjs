@@ -29,6 +29,7 @@ const ints = (v) => (v ? v.split(",").map(Number).filter((n) => Number.isInteger
 
 // ---------- config ----------
 let CONFIG_HASH = "";
+let PAYPAY = null; // PayPay Fleamarket settings from config.json ("paypay"), null = off
 function loadConfig() {
   let cfg;
   try {
@@ -66,6 +67,10 @@ function loadConfig() {
   const allow = new Set(list(cat.allow)), block = new Set(list(cat.block)), titleOk = list(cat.titleFallback).map(norm);
   const blockExcept = list(cat.blockUnlessTitle).map(norm);
   for (const s of searches) Object.assign(s, { catAllow: allow, catBlock: block, catTitle: titleOk, catBlockExcept: blockExcept });
+  const pp = cfg.paypay || {};
+  PAYPAY = pp.enabled ? {
+    watch: new Set(list(pp.watchCategories)), band: new Set(list(pp.bandCategories)), bandTitle: list(pp.bandTitle).map(norm),
+  } : null;
   return searches;
 }
 
@@ -140,11 +145,55 @@ async function searchMercari(s) {
   });
 }
 
+// ---------- PayPay Fleamarket (fixed-price only, plain JSON API) ----------
+const PAYPAY_API = "https://paypayfleamarket.yahoo.co.jp/api/v1/search";
+
+async function searchPayPay(s) {
+  const q = { query: s.keyword, results: "100", sort: "openTime", order: "desc", itemStatus: "open" };
+  if (s.priceMax) q.maxPrice = String(s.priceMax);
+  if (s.priceMin) q.minPrice = String(s.priceMin);
+  const res = await fetch(`${PAYPAY_API}?${new URLSearchParams(q)}`, {
+    headers: { Accept: "application/json", "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36" },
+  });
+  if (!res.ok) throw new Error(`PayPay HTTP ${res.status}`);
+  const json = await res.json();
+  return (json.items || []).map((it) => ({
+    id: `pp:${it.id}`,
+    name: it.title,
+    price: Number(it.price),
+    url: `https://paypayfleamarket.yahoo.co.jp/item/${it.id}`,
+    thumb: it.thumbnailImageUrl,
+    search: `[PayPay] ${(s.labels.find((l) => l.match.some((m) => norm(it.title).includes(m))) || s).name}`,
+    condition: it.condition,
+    catPath: ((it.category && it.category.path) || []).map((c) => String(c.id)),
+  }));
+}
+
+function isTargetPayPay(search, item) {
+  const n = norm(item.name);
+  if (search.exclude.some((x) => n.includes(x))) return false;
+  if (search.mustMatch.length && !search.mustMatch.some((m) => n.includes(m))) return false;
+  if (search.priceMax && item.price > search.priceMax) return false;
+  // same condition rule as the Mercari link: if "new" (1) is not allowed there, skip PayPay "new"
+  if (search.itemConditionId.length && !search.itemConditionId.includes(1) && item.condition === "new") return false;
+  if (item.catPath.some((c) => PAYPAY.watch.has(c))) return true; // men's / ladies' wristwatches
+  return item.catPath.some((c) => PAYPAY.band.has(c)) && PAYPAY.bandTitle.some((t) => n.includes(t)); // bracelets, buckles
+}
+
 async function getTargets(searches) {
   const byId = new Map();
   for (const [i, s] of searches.entries()) {
     if (i > 0) await sleep(400); // be gentle with Mercari when there are many searches
     for (const it of await searchMercari(s)) if (!byId.has(it.id) && isTarget(s, it)) byId.set(it.id, it);
+  }
+  if (PAYPAY) {
+    // a PayPay problem must never stop Mercari notifications: log it and carry on
+    try {
+      for (const s of searches) {
+        await sleep(300);
+        for (const it of await searchPayPay(s)) if (!byId.has(it.id) && isTargetPayPay(s, it)) byId.set(it.id, it);
+      }
+    } catch (e) { console.log(`PayPay dilewati: ${e.message}`); }
   }
   return [...byId.values()];
 }

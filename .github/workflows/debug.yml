@@ -1,5 +1,10 @@
 name: Debug (temporary)
 on: workflow_dispatch
+concurrency:
+  group: tracker
+  cancel-in-progress: false
+permissions:
+  contents: write
 jobs:
   d:
     runs-on: ubuntu-latest
@@ -7,4 +12,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: node debug.mjs
+      - name: One real check (notifications to a throwaway topic)
+        run: node check.mjs
+        env:
+          NTFY_TOPIC: caricari-selftest-9q7w2k
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CHECKS: 1
