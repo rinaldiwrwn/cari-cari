@@ -1186,7 +1186,7 @@
     },
     {
       "name": "Bulova",
-      "url": "https://jp.mercari.com/search?keyword=bulova&item_condition_id=2%2C3%2C4%2C5%2C6&status=on_sale&price_max=100000",
+      "url": "https://jp.mercari.com/search?keyword=bulova&item_condition_id=2%2C3%2C4%2C5%2C6&status=on_sale&price_max=69999",
       "mustMatch": [
         "bulova",
         "ブローバ"
@@ -1223,12 +1223,21 @@
         "懐中時計",
         "ウォッチケース",
         "収納ケース",
-        "コレクションケース"
+        "コレクションケース",
+        "クォーツ",
+        "クオーツ",
+        "quartz",
+        "qz",
+        "電池",
+        "ソーラー",
+        "solar",
+        "precisionist",
+        "プレシジョニスト"
       ]
     },
     {
       "name": "Bulova",
-      "url": "https://jp.mercari.com/search?keyword=%E3%83%96%E3%83%AD%E3%83%BC%E3%83%90&item_condition_id=2%2C3%2C4%2C5%2C6&status=on_sale&price_max=100000",
+      "url": "https://jp.mercari.com/search?keyword=%E3%83%96%E3%83%AD%E3%83%BC%E3%83%90&item_condition_id=2%2C3%2C4%2C5%2C6&status=on_sale&price_max=69999",
       "mustMatch": [
         "bulova",
         "ブローバ"
@@ -1265,7 +1274,16 @@
         "懐中時計",
         "ウォッチケース",
         "収納ケース",
-        "コレクションケース"
+        "コレクションケース",
+        "クォーツ",
+        "クオーツ",
+        "quartz",
+        "qz",
+        "電池",
+        "ソーラー",
+        "solar",
+        "precisionist",
+        "プレシジョニスト"
       ]
     },
     {
