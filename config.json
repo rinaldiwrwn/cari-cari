@@ -2659,15 +2659,30 @@
     ]
   },
   "yahooAuction": {
-    "_info": "Lelang Yahoo! Auctions. Memakai keyword, harga maksimum dan filter judul yang sama dengan Mercari. Notifikasi dikirim sekali per lot, saat lelang tutup dalam hoursBeforeEnd jam dan bid sekarang masih di bawah harga maksimum. everyMinutes = jeda antar pengecekan; exclude = tambahan khusus Yahoo; enabled false = mati",
+    "_info": "Lelang Yahoo! Auctions. Memakai keyword, harga maksimum dan filter judul yang sama dengan Mercari. Notifikasi dikirim sekali per lot, saat lelang tutup dalam hoursBeforeEnd jam dan bid sekarang masih di bawah harga maksimum. everyMinutes = jeda antar pengecekan; watchCategories = kategori jam tangan (merek, pria, wanita, unisex); exclude = tambahan khusus Yahoo; listing harga tetap dilewati; enabled false = mati",
     "enabled": true,
     "category": "23140",
+    "watchCategories": [
+      "23260",
+      "23264",
+      "23268",
+      "23272"
+    ],
     "hoursBeforeEnd": 6,
     "everyMinutes": 30,
     "exclude": [
       "新品",
       "未使用",
-      "ベルトのみ"
+      "ベルトのみ",
+      "汎用ベルト",
+      "時計広告",
+      "ジャンク品ムーブメント",
+      "時計用ムーブメント",
+      "腕時計修理",
+      "商品タグ",
+      "腕時計ケース",
+      "ギャランティーケース",
+      "ギャランティカード"
     ]
   }
 }

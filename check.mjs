@@ -74,7 +74,7 @@ function loadConfig() {
   } : null;
   const ya = cfg.yahooAuction || {};
   YAHOO = ya.enabled ? {
-    category: String(ya.category || "23140"), hours: Number(ya.hoursBeforeEnd) || 6, everyMin: Number(ya.everyMinutes) || 30,
+    category: String(ya.category || "23140"), watch: new Set(list(ya.watchCategories)), hours: Number(ya.hoursBeforeEnd) || 6, everyMin: Number(ya.everyMinutes) || 30,
     exclude: list(ya.exclude).map(norm),
   } : null;
   return searches;
@@ -216,6 +216,9 @@ async function searchYahoo(s, until) {
       end: yahooEnd(it.endTime),
       url: `https://auctions.yahoo.co.jp/jp/auction/${it.auctionId}`,
       thumb: it.imageUrl,
+      fixedPrice: !!it.isFixedPrice,
+      condition: it.itemCondition,
+      catPath: (it.categoryPath || []).map((c) => String(c.id)),
       search: `[Lelang] ${(s.labels.find((l) => l.match.some((x) => norm(it.title).includes(x))) || s).name}`,
     });
     if (items.length < YAHOO_PAGE || out.at(-1).end > until) break;
@@ -226,6 +229,9 @@ async function searchYahoo(s, until) {
 function isTargetYahoo(s, item, now, until) {
   const n = norm(item.name);
   if (!(item.end > now && item.end <= until)) return false;
+  if (item.fixedPrice) return false; // Buy-now listings are relisted endlessly, "closing soon" means nothing there
+  if (s.itemConditionId.length && !s.itemConditionId.includes(1) && item.condition === "NEW") return false;
+  if (YAHOO.watch.size && !item.catPath.some((c) => YAHOO.watch.has(c))) return false;
   if ([...s.exclude, ...YAHOO.exclude].some((x) => n.includes(x))) return false;
   if (s.priceMax && item.price > s.priceMax) return false; // current bid; there is no point applying priceMin to a running auction
   return s.mustMatch.length === 0 || s.mustMatch.some((m) => n.includes(m));
@@ -394,15 +400,16 @@ if (!inActiveHours()) {
   process.exit(0);
 }
 const started = Date.now();
-let nextYahoo = 0;
+let nextYahoo = 0, yahooBusy = false;
 for (let i = 0; RUN_MINUTES > 0 ? true : i < CHECKS; i++) {
   if (i > 0) await sleep(INTERVAL_SEC * 1000);
   if (RUN_MINUTES > 0 && Date.now() - started > RUN_MINUTES * 60000) break;
   if (!inActiveHours()) { console.log("Jam aktif selesai, berhenti sampai besok pagi."); break; }
   try { await checkOnce(searches); } catch (e) { console.log(`ERROR: ${e.message}`); }
-  // separate and after Mercari, so a Yahoo problem never delays or stops Mercari notifications
-  if (YAHOO && Date.now() >= nextYahoo) {
+  // not awaited: one Yahoo round takes minutes and must not hold up the next Mercari check
+  if (YAHOO && !yahooBusy && Date.now() >= nextYahoo) {
     nextYahoo = Date.now() + YAHOO.everyMin * 60000;
-    try { await checkYahoo(searches); } catch (e) { console.log(`Yahoo dilewati: ${e.message}`); }
+    yahooBusy = true;
+    checkYahoo(searches).catch((e) => console.log(`Yahoo dilewati: ${e.message}`)).finally(() => { yahooBusy = false; });
   }
 }
