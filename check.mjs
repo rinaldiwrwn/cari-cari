@@ -30,6 +30,7 @@ const ints = (v) => (v ? v.split(",").map(Number).filter((n) => Number.isInteger
 // ---------- config ----------
 let CONFIG_HASH = "";
 let PAYPAY = null; // PayPay Fleamarket settings from config.json ("paypay"), null = off
+let YAHOO = null; // Yahoo! Auctions settings from config.json ("yahooAuction"), null = off
 function loadConfig() {
   let cfg;
   try {
@@ -70,6 +71,11 @@ function loadConfig() {
   const pp = cfg.paypay || {};
   PAYPAY = pp.enabled ? {
     watch: new Set(list(pp.watchCategories)), band: new Set(list(pp.bandCategories)), bandTitle: list(pp.bandTitle).map(norm),
+  } : null;
+  const ya = cfg.yahooAuction || {};
+  YAHOO = ya.enabled ? {
+    category: String(ya.category || "23140"), hours: Number(ya.hoursBeforeEnd) || 6, everyMin: Number(ya.everyMinutes) || 30,
+    exclude: list(ya.exclude).map(norm),
   } : null;
   return searches;
 }
@@ -180,6 +186,71 @@ function isTargetPayPay(search, item) {
   return item.catPath.some((c) => PAYPAY.band.has(c)) && PAYPAY.bandTitle.some((t) => n.includes(t)); // bracelets, buckles
 }
 
+// ---------- Yahoo! Auctions (bidding, only lots that close soon) ----------
+const YAHOO_SEARCH = "https://auctions.yahoo.co.jp/search/search";
+const YAHOO_PAGE = 100, YAHOO_MAX_PAGES = 5;
+
+// endTime is Japan time; add the offset when it is missing
+const yahooEnd = (t) => Date.parse(/(Z|[+-]\d\d:?\d\d)$/.test(t) ? t : `${t}+09:00`);
+const wib = (ms) => new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(ms);
+
+async function searchYahoo(s, until) {
+  const out = [];
+  for (let page = 0; page < YAHOO_MAX_PAGES; page++) {
+    if (page > 0) await sleep(1100);
+    // sorted by closing time, soonest first
+    const q = new URLSearchParams({ p: s.keyword, auccat: YAHOO.category, s1: "end", o1: "a", n: String(YAHOO_PAGE), b: String(page * YAHOO_PAGE + 1) });
+    const res = await fetch(`${YAHOO_SEARCH}?${q}`, {
+      headers: { "Accept-Language": "ja", "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36" },
+      signal: AbortSignal.timeout(30000),
+    });
+    if (!res.ok) throw new Error(`Yahoo HTTP ${res.status}`);
+    const m = (await res.text()).match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+    const items = m && JSON.parse(m[1])?.props?.pageProps?.initialState?.search?.items?.listing?.items;
+    if (!Array.isArray(items)) throw new Error("format halaman Yahoo tidak dikenali"); // never mistake a block page for "0 results"
+    for (const it of items) out.push({
+      id: `ya:${it.auctionId}`,
+      name: it.title,
+      price: Number(it.price),
+      bids: Number(it.bidCount || 0),
+      end: yahooEnd(it.endTime),
+      url: `https://auctions.yahoo.co.jp/jp/auction/${it.auctionId}`,
+      thumb: it.imageUrl,
+      search: `[Lelang] ${(s.labels.find((l) => l.match.some((x) => norm(it.title).includes(x))) || s).name}`,
+    });
+    if (items.length < YAHOO_PAGE || out.at(-1).end > until) break;
+  }
+  return out;
+}
+
+function isTargetYahoo(s, item, now, until) {
+  const n = norm(item.name);
+  if (!(item.end > now && item.end <= until)) return false;
+  if ([...s.exclude, ...YAHOO.exclude].some((x) => n.includes(x))) return false;
+  if (s.priceMax && item.price > s.priceMax) return false; // current bid; there is no point applying priceMin to a running auction
+  return s.mustMatch.length === 0 || s.mustMatch.some((m) => n.includes(m));
+}
+
+async function checkYahoo(searches) {
+  // Mercari must record its baseline first, otherwise all its old listings would be sent as new
+  if (!(await loadState()).state.ids) return console.log("Yahoo menunggu run pertama Mercari.");
+  const now = Date.now(), until = now + YAHOO.hours * 3600000;
+  const byId = new Map();
+  let error = null;
+  for (const [i, s] of searches.entries()) {
+    if (i > 0) await sleep(1100); // Yahoo answers HTTP 500 to faster / parallel requests
+    try {
+      for (const it of await searchYahoo(s, until)) if (!byId.has(it.id) && isTargetYahoo(s, it, now, until)) byId.set(it.id, it);
+    } catch (e) { error = e; break; } // stop asking, but still report what was found
+  }
+  const { state } = await loadState();
+  const seen = new Set(state.ids || []);
+  const fresh = [...byId.values()].filter((i) => !seen.has(i.id)).sort((a, b) => a.end - b.end);
+  if (fresh.length) await updateState((st) => { st.ids = addIds(st.ids, fresh.map((n) => n.id)); });
+  await notifyFresh(fresh);
+  console.log(`Yahoo: ${byId.size} lelang tutup dalam ${YAHOO.hours} jam, ${fresh.length} baru.${error ? ` BERHENTI DI TENGAH: ${error.message}` : ""}`);
+}
+
 async function getTargets(searches) {
   const byId = new Map();
   for (const [i, s] of searches.entries()) {
@@ -252,6 +323,21 @@ async function updateState(mutate) {
 const addIds = (ids, more) => [...new Set([...(ids || []), ...more])];
 const yen = (n) => n.toLocaleString("en-US");
 
+async function notifyFresh(fresh) {
+  for (const [i, n] of fresh.entries()) {
+    console.log(`BARU [${n.search}]: ${n.price} yen | ${n.name} | ${n.url}`);
+    if (i < MAX_NOTIFY) {
+      if (i > 0) await sleep(1500); // ntfy.sh rejects bursts (HTTP 429)
+      await notify({ title: `${n.search}: ${yen(n.price)} yen`, message: n.end ? `Tutup ${wib(n.end)} WIB, ${n.bids} bid\n${n.name}` : n.name, url: n.url, image: n.thumb });
+    }
+  }
+  if (fresh.length > MAX_NOTIFY) {
+    const rest = fresh.slice(MAX_NOTIFY);
+    await sleep(1500);
+    await notify({ title: `+${rest.length} listing baru lainnya`, message: rest.slice(0, 15).map((n) => `${n.search} ${yen(n.price)} yen: ${n.name.slice(0, 40)}`).join("\n"), tags: ["package"], priority: 3 });
+  }
+}
+
 async function checkOnce(searches) {
   const { state } = await loadState();
   let items;
@@ -286,18 +372,7 @@ async function checkOnce(searches) {
   const fresh = items.filter((i) => !seen.has(i.id));
   // save first, so a failed notification never causes the same listing to be sent again and again
   if (fresh.length || state.fails) await updateState((st) => { st.ids = addIds(st.ids, fresh.map((n) => n.id)); st.fails = 0; });
-  for (const [i, n] of fresh.entries()) {
-    console.log(`BARU [${n.search}]: ${n.price} yen | ${n.name} | ${n.url}`);
-    if (i < MAX_NOTIFY) {
-      if (i > 0) await sleep(1500); // ntfy.sh rejects bursts (HTTP 429)
-      await notify({ title: `${n.search}: ${yen(n.price)} yen`, message: n.name, url: n.url, image: n.thumb });
-    }
-  }
-  if (fresh.length > MAX_NOTIFY) {
-    const rest = fresh.slice(MAX_NOTIFY);
-    await sleep(1500);
-    await notify({ title: `+${rest.length} listing baru lainnya`, message: rest.slice(0, 15).map((n) => `${n.search} ${yen(n.price)} yen: ${n.name.slice(0, 40)}`).join("\n"), tags: ["package"], priority: 3 });
-  }
+  await notifyFresh(fresh);
   console.log(`OK: ${items.length} listing dicek, ${fresh.length} baru.`);
 }
 
@@ -319,9 +394,15 @@ if (!inActiveHours()) {
   process.exit(0);
 }
 const started = Date.now();
+let nextYahoo = 0;
 for (let i = 0; RUN_MINUTES > 0 ? true : i < CHECKS; i++) {
   if (i > 0) await sleep(INTERVAL_SEC * 1000);
   if (RUN_MINUTES > 0 && Date.now() - started > RUN_MINUTES * 60000) break;
   if (!inActiveHours()) { console.log("Jam aktif selesai, berhenti sampai besok pagi."); break; }
   try { await checkOnce(searches); } catch (e) { console.log(`ERROR: ${e.message}`); }
+  // separate and after Mercari, so a Yahoo problem never delays or stops Mercari notifications
+  if (YAHOO && Date.now() >= nextYahoo) {
+    nextYahoo = Date.now() + YAHOO.everyMin * 60000;
+    try { await checkYahoo(searches); } catch (e) { console.log(`Yahoo dilewati: ${e.message}`); }
+  }
 }

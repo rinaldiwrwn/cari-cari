@@ -2657,5 +2657,17 @@
       "ブレス",
       "bracelet"
     ]
+  },
+  "yahooAuction": {
+    "_info": "Lelang Yahoo! Auctions. Memakai keyword, harga maksimum dan filter judul yang sama dengan Mercari. Notifikasi dikirim sekali per lot, saat lelang tutup dalam hoursBeforeEnd jam dan bid sekarang masih di bawah harga maksimum. everyMinutes = jeda antar pengecekan; exclude = tambahan khusus Yahoo; enabled false = mati",
+    "enabled": true,
+    "category": "23140",
+    "hoursBeforeEnd": 6,
+    "everyMinutes": 30,
+    "exclude": [
+      "新品",
+      "未使用",
+      "ベルトのみ"
+    ]
   }
 }
