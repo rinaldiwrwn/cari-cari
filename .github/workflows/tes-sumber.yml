@@ -1,0 +1,20 @@
+name: Tes sumber (sementara)
+# Hanya jalan di branch ini; terpisah dari tracker.
+on:
+  push:
+    branches: [claude/beautiful-hypatia-sjwhe1]
+    paths: ["tes/**", ".github/workflows/tes-sumber.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: tes-sumber
+jobs:
+  tes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tes/sumber.mjs
