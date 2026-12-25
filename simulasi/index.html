@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Sourcing Seiko</title>
+<meta name="claude:search" content="Daftar listing jam Seiko dari Yahoo! Auctions Japan, Mercari, dan PayPay Fleamarket. Lot disaring menurut borongan atau satuan, sumber, lelang atau harga tetap, dan hari, dengan judul Jepang atau Indonesia, bid, ongkir, dan sisa waktu. Tampilan putih dengan header kuning dan aksen merah. Auction watchlist, sourcing board, listing tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10182b);--ink:light-dark(#14213f,#eef1f8);--soft:light-dark(#55607a,#a9b3ca);--line:light-dark(#d9dde6,#2c3854);--dial:light-dark(#f6bd16,#d9a20c);--on:#14213f;--red:light-dark(#c8201a,#ff7a70);--pick:light-dark(#14213f,#f6bd16);--onpick:light-dark(#fff,#14213f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 Barlow,"Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1100px;margin:auto;padding-inline:16px}
+header{background:var(--dial);color:var(--on);padding:20px 0 16px}
+h1{font-size:40px;line-height:1.05;margin:0 0 6px;font-weight:700}
+p{margin:0}
+.scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg)}
+button{flex:none;padding:0 14px;cursor:pointer}
+select,input{padding:0 12px;width:100%}
+button[aria-pressed=true]{background:var(--pick);color:var(--onpick);border-color:var(--pick)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#hari{background:var(--dial);color:var(--on);padding-bottom:16px}
+#hari button{background:transparent;border-color:#14213f55;line-height:1.2;padding:8px 12px;text-align:center}
+#hari button[aria-pressed=true]{background:#14213f;color:#fff}
+#hari b{display:block;font-size:18px}
+#hari small{font-size:13px}
+.pilih{display:grid;gap:10px;padding-block:16px;border-bottom:1px solid var(--line)}
+.baris{display:grid;grid-template-columns:82px minmax(0,1fr);align-items:center}
+.baris>span{color:var(--soft);font-size:15px}
+.dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+#ket{padding-block:14px 4px;color:var(--soft);font-size:15px}
+article{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding-block:16px;border-bottom:1px solid var(--line)}
+h2{font-size:17px;line-height:1.4;font-weight:600;margin:2px 0 0;overflow-wrap:anywhere}
+h2 a{color:inherit;text-decoration:none}h2 a:hover{text-decoration:underline}
+.asli{color:var(--soft);font-size:14px;overflow-wrap:anywhere}
+.meta{color:var(--soft);font-size:14px}
+.meta b{color:var(--ink);font-weight:600}
+.harga{text-align:right;font-variant-numeric:tabular-nums;font-size:15px}
+.harga strong{display:block;font-size:24px;line-height:1.15;font-weight:700}
+.harga del{color:var(--soft)}.harga em{font-style:normal;color:var(--red);font-weight:700}
+.sisa{font-weight:600}.dekat{color:var(--red)}
+.buka{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-underline-offset:3px}
+#lagi{width:100%;margin-block:20px}
+footer{background:var(--dial);color:var(--on);padding:24px 0 32px;margin-top:24px}
+footer h2{margin:0 0 8px;font-size:20px}footer li{margin-bottom:6px;max-width:70ch}footer ul{padding-left:20px;margin:0}
+@media(max-width:600px){article{grid-template-columns:minmax(0,1fr)}.harga{text-align:left;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.baris{grid-template-columns:64px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Seiko</h1><p id="info">Memuat listing…</p></div></header>
+<div id="hari"><div class="w scroll" id="h" role="group" aria-label="Hari"></div></div>
+<main class="w">
+  <div class="pilih">
+    <div class="baris"><span>Isi</span><div class="scroll" id="g-isi" role="group" aria-label="Borongan atau satuan"></div></div>
+    <div class="baris"><span>Sumber</span><div class="scroll" id="g-src" role="group" aria-label="Sumber, bisa pilih lebih dari satu"></div></div>
+    <div class="baris"><span>Jenis</span><div class="scroll" id="g-jual" role="group" aria-label="Lelang atau harga tetap"></div></div>
+    <div class="baris"><span>Judul</span><div class="scroll" id="g-bhs" role="group" aria-label="Bahasa judul"></div></div>
+    <div class="dua">
+      <input id="cari" type="search" placeholder="Cari di judul, misalnya 7A38" aria-label="Cari di judul">
+      <select id="urut" aria-label="Urutkan">
+        <option value="dekat">Tutup duluan</option><option value="baru">Baru dipasang</option>
+        <option value="murah">Harga termurah</option><option value="mahal">Harga termahal</option>
+        <option value="bid">Bid terbanyak</option><option value="diskon">Diskon terbesar</option>
+      </select>
+    </div>
+  </div>
+  <p id="ket" aria-live="polite"></p>
+  <div id="daftar"></div>
+  <button id="lagi" type="button" hidden>Tampilkan lagi</button>
+</main>
+<footer><div class="w"><h2>Tentang simulasi ini</h2><ul>
+  <li>Isinya listing asli, tapi bid dan harga berhenti di waktu pengambilan data. Sisa waktu tetap berjalan.</li>
+  <li>Ini sebagian listing, bukan semuanya. Borongan Yahoo diambil sampai 1.300 hasil pencarian. Satuan hanya sampelnya.</li>
+  <li>Hari pada lelang adalah hari tutup. Hari pada harga tetap adalah hari dipasang. Semua waktu WIB.</li>
+  <li>Ongkir adalah kirim di dalam Jepang dan bisa berbeda menurut tujuan. Belum termasuk kirim ke Indonesia.</li>
+  <li>Harga coret adalah harga pemasangan sebelumnya di Yahoo. Mercari dan PayPay tidak menampilkan harga lama di hasil pencarian.</li>
+  <li>Judul Indonesia dibuat dari kamus istilah jam, jadi sebagian kata masih Jepang atau kaku.</li>
+</ul></div></footer>
+<script>
+{
+const AT=new Date("2026-12-25T11:37:32.195Z"), $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`), yen=n=>"¥"+Number(n).toLocaleString("id-ID");
+const TZ={timeZone:"Asia/Jakarta"}, tgl=t=>new Date(t).toLocaleDateString("en-CA",TZ);
+const waktu=t=>new Date(t).toLocaleString("id-ID",{...TZ,weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const SRC={y:"Yahoo Auctions",m:"Mercari",p:"PayPay"};
+const PIL={isi:{b:"Borongan",s:"Satuan","":"Semua"},src:{...SRC,y:"Yahoo"},jual:{"":"Semua",a:"Lelang",t:"Harga tetap"},bhs:{i:"Indonesia",j:"Jepang",d:"Dua-duanya"}};
+const KEY="sourcing-seiko";
+let st={isi:"b",src:["y","m","p"],jual:"",bhs:"i",hari:null,urut:"dekat",cari:""}, data=[], batas=40;
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)))}catch{}
+const simpan=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const link=o=>o.s==="y"?"https://auctions.yahoo.co.jp/jp/auction/"+o.id:o.s==="p"?"https://paypayfleamarket.yahoo.co.jp/item/"+o.id:o.sh?"https://jp.mercari.com/shops/product/"+o.id:"https://jp.mercari.com/item/"+o.id;
+const harian=o=>tgl((o.a?o.e:o.l)*1e3);
+const geser=(d,n)=>tgl(Date.parse(d+"T12:00:00+07:00")+n*864e5);
+const diskon=o=>o.o?Math.round((1-o.p/o.o)*100):0;
+function sisa(o){const m=Math.floor((o.e*1e3-Date.now())/6e4);if(m<0)return["Sudah tutup",0];const j=Math.floor(m/60),h=Math.floor(j/24);return[(h?`${h} hari ${j%24} jam`:j?`${j} jam ${m%60} menit`:m?`${m} menit`:"Kurang dari 1 menit")+" lagi",m<60]}
+const buka=o=>!o.a||o.e*1e3>Date.now();
+function cocok(o,q){return buka(o)&&(!st.isi||(st.isi==="b")===!!o.b)&&st.src.includes(o.s)&&(!st.jual||(st.jual==="a")===!!o.a)&&q.every(k=>o.x.includes(k))}
+const URUT={dekat:(a,b)=>(a.e&&a.a?a.e:9e12-a.l)-(b.e&&b.a?b.e:9e12-b.l),baru:(a,b)=>b.l-a.l,murah:(a,b)=>a.p-b.p,mahal:(a,b)=>b.p-a.p,bid:(a,b)=>(b.n||0)-(a.n||0),diskon:(a,b)=>diskon(b)-diskon(a)};
+const ongkir=k=>k===0?"Ongkir gratis":k>0?"+ ongkir "+yen(k):k===-2?"Ongkir ditanggung pembeli":"Ongkir belum dicantumkan";
+function kartu(o){const [u,asli]=st.bhs==="j"?[o.t,""]:st.bhs==="i"?[o.i,""]:[o.i,o.t], s=o.a?sisa(o):null, d=diskon(o);
+return `<article><div><p class="meta"><b>${SRC[o.s]}</b> · ${o.b?"Borongan"+(o.q?` ${Number(o.q)} pcs`:""):"Satuan"} · ${o.a?"Lelang":"Harga tetap"}</p>
+<h2${st.bhs==="j"?' lang="ja"':""}><a href="${esc(link(o))}" target="_blank" rel="noopener">${esc(u)}</a></h2>${asli?`<p class="asli" lang="ja">${esc(asli)}</p>`:""}
+<p class="meta">${s?`<span class="sisa${s[1]?" dekat":""}" data-e="${Number(o.e)}">${s[0]}</span>, tutup ${waktu(o.e*1e3)}`:`Dipasang ${waktu(o.l*1e3)}`}</p>
+<a class="buka" href="${esc(link(o))}" target="_blank" rel="noopener">Buka di ${SRC[o.s]}</a></div>
+<div class="harga">${o.o?`<span><del>${yen(o.o)}</del> ${d>0?`<em>−${d}%</em>`:""}</span>`:""}<strong>${yen(o.p)}</strong>${o.a?`<div>${Number(o.n||0)} bid</div>`:""}${o.bn?`<div>Beli langsung ${yen(o.bn)}</div>`:""}<div>${ongkir(o.k)}</div></div></article>`}
+function gambar(){
+ const q=st.cari.normalize("NFKC").toLowerCase().split(/\s+/).filter(Boolean), dasar=data.filter(o=>cocok(o,q)), kini=tgl(Date.now()), n={}; let lama=0;
+ const awal=geser(kini,-6);
+ for(const o of dasar)if(!o.a&&o.d<awal)lama++;else n[o.d]=(n[o.d]||0)+1;
+ if(st.hari===null)st.hari=n[kini]?kini:Object.keys(n).sort().find(d=>d>kini)||"";
+ const hr=[]; for(let k=-6;k<=8;k++)hr.push(geser(kini,k));
+ const tb=(v,a,b,c)=>`<button type="button" data-v="${v}" aria-pressed="${st.hari===v}">${a}<b>${b}</b><small>${c} listing</small></button>`;
+ $("h").innerHTML=tb("","Semua","hari",dasar.length)+(lama?tb("lama","Lebih","lama",lama):"")+hr.map(d=>{const t=new Date(d+"T12:00:00+07:00");return tb(d,d===kini?"Hari ini":t.toLocaleDateString("id-ID",{...TZ,weekday:"long"}),t.toLocaleDateString("id-ID",{...TZ,day:"numeric",month:"short"}),n[d]||0)}).join("");
+ for(const g in PIL)$("g-"+g).innerHTML=Object.entries(PIL[g]).map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${g==="src"?st.src.includes(v):st[g]===v}">${l}</button>`).join("");
+ const hasil=dasar.filter(o=>!st.hari||(st.hari==="lama"?!o.a&&o.d<awal:o.d===st.hari)).sort(URUT[st.urut]||URUT.dekat);
+ const a=hasil.filter(o=>o.a).length;
+ $("ket").textContent=hasil.length?`${hasil.length} listing: ${a} lelang, ${hasil.length-a} harga tetap`:"Tidak ada listing yang cocok. Pilih hari lain atau longgarkan saringannya.";
+ $("daftar").innerHTML=hasil.slice(0,batas).map(kartu).join("");
+ $("lagi").hidden=hasil.length<=batas; simpan();
+}
+const ke=()=>{const b=$("h").querySelector("[aria-pressed=true]");if(b)$("h").scrollLeft=b.offsetLeft-$("h").offsetLeft-60};
+const klik=(id,f)=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const x=$(id).scrollLeft;f(b.dataset.v);batas=40;gambar();$(id).scrollLeft=x;[...$(id).children].find(c=>c.dataset.v===b.dataset.v)?.focus({preventScroll:true})});
+klik("h",v=>{st.hari=v});
+for(const g in PIL)klik("g-"+g,v=>{if(g==="src"){st.src=st.src.includes(v)?st.src.filter(s=>s!==v):[...st.src,v];if(!st.src.length)st.src=[v]}else st[g]=v});
+$("cari").value=st.cari;$("urut").value=st.urut;
+$("cari").addEventListener("input",e=>{st.cari=e.target.value;batas=40;gambar()});
+$("urut").addEventListener("change",e=>{st.urut=e.target.value;batas=40;gambar()});
+$("lagi").addEventListener("click",()=>{batas+=40;gambar()});
+setInterval(()=>document.querySelectorAll("[data-e]").forEach(s=>{const [t,d]=sisa({e:+s.dataset.e});s.textContent=t;s.classList.toggle("dekat",!!d)}),3e4);
+fetch("seiko.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{data=j.map(o=>({...o,d:harian(o),x:(o.id+" "+o.t+" "+o.i).normalize("NFKC").toLowerCase()}));
+ if(st.hari&&st.hari!=="lama"&&st.hari<tgl(Date.now()))st.hari=null;
+ $("info").textContent=`${data.length.toLocaleString("id-ID")} listing, harga dan bid per ${waktu(AT)} WIB`;gambar();ke()}).catch(()=>{$("info").textContent="Data gagal dimuat. Muat ulang halaman ini."});
+}
+</script>
+</body>
+</html>
