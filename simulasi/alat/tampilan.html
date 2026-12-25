@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Sourcing jam</title>
+<meta name="claude:search" content="Halaman pencarian listing jam dari Yahoo! Auctions Japan, Mercari, dan PayPay Fleamarket untuk Seiko, Favre Leuba, dan Juvenia. Ada pilihan merek, tab lelang dan harga tetap, borongan atau satuan, hari, urutan, hitung mundur, favorit, dan detail lot. Tampilan putih, judul biru, aksen merah, kisi foto rapat seperti situs lelang. Auction watchlist, sourcing board, listing tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light;--ink:#222;--soft:#666;--line:#ddd;--red:#d7002f;--blue:#0b57c2;--dark:#40403c;--pink:#ffe1e6}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.45 -apple-system,"Hiragino Sans","Noto Sans JP","Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:84px}
+body.kunci{overflow:hidden}
+.w{max-width:1120px;margin:auto;padding-inline:14px}
+h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit}
+button,select,a.t{min-height:44px;border:1px solid #999;border-radius:4px;background:#fff;padding:0 12px;cursor:pointer}
+a.t{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
+:focus-visible{outline:3px solid #0b57c2;outline-offset:1px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.atas{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+h1{font-size:20px;line-height:1.2}.kecil{font-size:13px;color:var(--soft)}
+.polos{border:0;background:none;display:inline-flex;align-items:center;gap:6px;color:var(--blue);padding:0 4px}
+.cari{display:grid;grid-template-columns:minmax(0,1fr) 60px;border:2px solid var(--dark);border-radius:5px;overflow:hidden}
+.cari input{border:0;height:46px;padding:0 12px;background:#f4f4f4;width:100%;border-radius:0}
+.cari button{border:0;border-radius:0;background:var(--dark);color:#fff;display:grid;place-items:center}
+.merek{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding:12px 14px}
+.merek::-webkit-scrollbar{display:none}
+.merek button{flex:none;border-color:#bbb;display:flex;align-items:center;gap:6px}
+.merek button[aria-pressed=true],.pil button[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff}
+.merek button[aria-pressed=true] small{color:#ddd}.merek small{font-size:13px;color:var(--soft)}
+#tab{display:grid;grid-template-columns:repeat(3,1fr);border-top:8px solid #f0f0f0;border-bottom:1px solid var(--line)}
+#tab button{border:0;border-bottom:4px solid transparent;border-radius:0;padding:8px 2px 5px;color:var(--soft);line-height:1.3}
+#tab button[aria-pressed=true]{border-color:var(--red);color:var(--ink)}
+#tab b{display:block;font-size:15px}#tab small{font-size:13px}
+.atur{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-block:12px}
+.atur select{width:100%;text-overflow:ellipsis}
+.atur button{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--blue);font-weight:600}
+#ket{padding-bottom:10px;font-size:14px;color:var(--soft)}
+.kisi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);margin-inline:-14px}
+article{position:relative;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+article>a{display:block;height:100%;color:inherit;text-decoration:none;padding-bottom:14px}
+article>a:focus-visible{outline-offset:-3px}
+.foto{display:grid;place-items:center;aspect-ratio:1;background-color:#f1f1f1;background-size:800% 600%;color:var(--soft);font-size:13px;position:relative}
+.lencana{position:absolute;left:0;top:0;background:var(--pink);color:#a80025;font-size:13px;font-weight:600;padding:2px 8px}
+.ikon{width:26px;height:26px;border-radius:5px;background:#fff;display:block}
+.foto .ikon{position:absolute;left:6px;bottom:6px;box-shadow:0 0 0 1px #0002}
+.data{padding:9px 10px 0}
+h2.j{font-size:14px;font-weight:400;line-height:1.4;color:var(--blue);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;margin-bottom:6px}
+.hrg{font-size:18px;font-weight:700;line-height:1.3;font-variant-numeric:tabular-nums}.hrg small{font-size:13px;font-weight:400;color:var(--soft)}
+del{color:var(--soft);font-size:13px}.off{color:var(--red);font-size:13px;font-weight:700}
+.baris{display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:5px;font-size:14px;color:var(--soft)}
+.baris span{display:flex;align-items:center;gap:5px;white-space:nowrap}.baris svg{width:16px;height:16px}
+.hit{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}.dekat{color:var(--red)}
+.bin{position:absolute;right:6px;top:calc(50vw - 50px);width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:50%;background:#666b;color:#fff;display:grid;place-items:center}
+.bin svg{fill:currentColor;stroke:none;width:24px;height:24px}.bin[aria-pressed=true]{background:#ffc400;color:#222}
+.kisi.daftar{grid-template-columns:minmax(0,1fr)}
+.daftar article>a{display:grid;grid-template-columns:124px minmax(0,1fr);padding-bottom:0}
+.daftar .foto{height:124px;width:124px;align-self:start}.daftar .data{padding:8px 58px 12px 12px}.daftar h2.j{-webkit-line-clamp:6}
+.daftar .bin{top:8px}.daftar .lencana{font-size:13px;padding:1px 6px}
+#lagi{width:100%;margin-block:16px}.kosong{padding:44px 12px;text-align:center;color:var(--soft)}
+nav{position:fixed;z-index:5;inset:auto 0 0;background:#fff;border-top:1px solid #bbb;display:grid;grid-template-columns:1fr 1fr;padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;border-radius:0;height:58px;font-size:13px;display:grid;place-items:center;align-content:center;gap:2px;color:var(--soft)}
+nav button+button{border-left:1px solid var(--line)}nav button[aria-pressed=true]{color:var(--red);font-weight:700}
+.lap{position:fixed;inset:0;z-index:10;background:#fff;overflow-y:auto;overscroll-behavior:contain}
+.lap .w{max-width:920px;padding-bottom:0}.lap .atas b{display:flex;gap:8px;align-items:center}
+.lap .bin{position:static}.det .foto{margin-inline:-14px}.det h2{font-size:18px;line-height:1.45;margin-top:14px;overflow-wrap:anywhere}
+.det .hrg{font-size:28px;margin-top:10px}
+dl{margin:14px 0 20px;border-top:1px solid var(--line)}dl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}dt{color:var(--soft);font-size:14px}dd{margin:0}
+.det h3{font-size:16px}.cek{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.beli{position:sticky;bottom:0;background:#fff;padding:12px 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin-top:20px}.beli>*{height:50px;font-weight:600}
+.beli .utama,.utama{background:var(--red);border-color:var(--red);color:#fff}
+dialog{border:0;padding:8px 14px 20px;width:100%;max-width:520px;margin:auto auto 0;max-height:86vh;color:var(--ink);background:#fff;border-radius:10px 10px 0 0}dialog::backdrop{background:#0008}
+.pil{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}.pil button{display:flex;align-items:center;gap:8px}.pil .ikon{width:22px;height:22px}
+dialog h3{font-size:15px}
+#pesan{position:fixed;z-index:20;left:14px;right:14px;bottom:76px;max-width:440px;margin:auto;background:#222;color:#fff;border-radius:6px;padding:14px 16px}
+details{margin-top:20px;color:var(--soft);font-size:14px}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--blue)}details ul{margin:0;padding-left:20px;max-width:70ch}
+@media(min-width:700px){.kisi{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));margin-inline:0;border-left:1px solid var(--line)}.bin{top:auto;bottom:auto}.kisi:not(.daftar) .bin{top:6px}.atur{grid-template-columns:repeat(5,minmax(0,1fr))}.det{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px}.det .foto{margin:0;align-self:start}.det h2{margin-top:0}dialog{margin:auto;border-radius:10px}nav{width:360px;margin:auto;border:1px solid #bbb;border-bottom:0}}
+</style>
+</head>
+<body>
+<svg hidden><defs>
+<symbol id="lup" viewBox="0 0 24 24"><circle cx="10.500" cy="10.500" r="7"/><path d="m21 21-5.500-5.500"/></symbol>
+<symbol id="segar" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.300 6.300M20 5v6h-6"/></symbol>
+<symbol id="palu" viewBox="0 0 24 24"><path d="m13 3 7 7-3 3-7-7zM12 9 4 17l3 3 8-8M13 21h8"/></symbol>
+<symbol id="jam" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.500V12l3.500 2.500"/></symbol>
+<symbol id="bintang" viewBox="0 0 24 24"><path d="m12 2.500 2.900 6.300 6.900.8-5.100 4.700 1.400 6.800L12 17.700l-6.100 3.400 1.400-6.800L2.200 9.600l6.900-.8z"/></symbol>
+<symbol id="kiri" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="kisi" viewBox="0 0 24 24"><path d="M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z"/></symbol>
+<symbol id="daf" viewBox="0 0 24 24"><path d="M4 5h4v4H4zM4 15h4v4H4zM12 7h8M12 17h8"/></symbol>
+<symbol id="atur" viewBox="0 0 24 24"><path d="M3 8h9M18 8h3M3 16h3M12 16h9"/><circle cx="15" cy="8" r="2.500"/><circle cx="9" cy="16" r="2.500"/></symbol>
+</defs></svg>
+<header class="w">
+  <div class="atas"><div><h1>Cari jam</h1><p class="kecil" id="info">Memuat listing…</p></div><button class="polos segar" type="button"><svg><use href="#segar"/></svg>Perbarui</button></div>
+  <form class="cari" id="fc"><input id="cari" type="search" placeholder="Cari di judul, misalnya 5606" aria-label="Cari di judul"><button aria-label="Cari"><svg><use href="#lup"/></svg></button></form>
+</header>
+<main class="w">
+  <section id="v-cari">
+    <div class="merek" id="merek" role="group" aria-label="Merek, bisa pilih lebih dari satu"></div>
+    <div id="tab" role="group" aria-label="Jenis penjualan"></div>
+    <div class="atur">
+      <select id="isi" aria-label="Borongan atau satuan"></select><select id="hari" aria-label="Hari"></select>
+      <select id="urut" aria-label="Urutan"><option value="dekat">Tutup duluan</option><option value="baru">Baru dipasang</option><option value="murah">Termurah</option><option value="mahal">Termahal</option><option value="bid">Bid terbanyak</option><option value="diskon">Turun harga</option></select>
+      <button id="saring" type="button"></button><button id="lihat" type="button" style="grid-column:1/-1"></button>
+    </div>
+    <p id="ket" aria-live="polite"></p><div class="kisi" id="daftar"></div><button id="lagi" type="button" hidden>Tampilkan lagi</button>
+    <details><summary>Tentang data ini</summary><ul>
+      <li>Listing asli, tapi bid dan harga berhenti di waktu pengambilan data. Hitung mundur tetap berjalan.</li>
+      <li>Seiko adalah sebagian listing. Favre Leuba dan Juvenia diambil dari semua hasil pencarian yang judulnya memuat nama merek.</li>
+      <li>Hari pada lelang adalah hari tutup, pada harga tetap adalah hari dipasang. Semua waktu WIB.</li>
+      <li>Ongkir adalah kirim di dalam Jepang dan bisa berbeda menurut tujuan.</li>
+      <li>Harga coret adalah harga pemasangan sebelumnya di Yahoo. Mercari dan PayPay tidak menampilkannya di hasil pencarian.</li>
+      <li>Judul Indonesia dibuat dari kamus istilah jam, jadi sebagian kata masih Jepang atau kaku.</li>
+      <li>Favorit tersimpan di browser yang kamu pakai, belum sama antara HP dan laptop.</li></ul></details>
+  </section>
+  <section id="v-favorit" hidden><p id="favk" style="padding-block:16px 12px"></p><div class="kisi" id="fav"></div></section>
+</main>
+<nav id="nav" aria-label="Menu utama"></nav>
+<div class="lap" id="lap" role="dialog" aria-modal="true" aria-label="Detail lot" hidden><div class="w" id="det"></div></div>
+<dialog id="dlg" aria-label="Filter"><div class="atas"><h2 style="font-size:18px">Filter</h2><button class="polos" id="ulang" type="button">Atur ulang</button></div><div id="grp"></div><button id="pakai" type="button" class="utama" style="width:100%;height:50px"></button></dialog>
+<p id="pesan" role="status" hidden></p>
+<script>
+{
+const AT=new Date("@@AT@@"), IK=@@IK@@;
+const $=i=>document.getElementById(i), ic=n=>`<svg aria-hidden="true"><use href="#${n}"/></svg>`;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`), rb=n=>Number(n).toLocaleString("id-ID"), yen=n=>"¥"+rb(n);
+const TZ={timeZone:"Asia/Jakarta"}, tgl=t=>new Date(t).toLocaleDateString("en-CA",TZ);
+const waktu=t=>new Date(t).toLocaleString("id-ID",{...TZ,weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+const SRC={y:"Yahoo! Auctions",m:"Mercari",p:"PayPay"}, MEREK={s:"Seiko",f:"Favre Leuba",j:"Juvenia"};
+const ISI={"":"Semua isi",b:"Borongan",s:"Satuan"}, JUAL={"":"Semua",a:"Lelang",t:"Harga tetap"};
+const AWAL={merek:[],isi:"",src:["y","m","p"],jual:"",bhs:"i",hari:"",urut:"dekat",cari:"",lihat:"kisi"}, KEY="sourcing-jam-3", KF="sourcing-seiko-fav";
+const baca=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, tulis=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let st={...AWAL,...baca(KEY,{})}, fav=baca(KF,[]), data=[], peta=new Map(), batas=40, layar="cari", fokus=null, masuk=false;
+const link=o=>o.s==="y"?"https://auctions.yahoo.co.jp/jp/auction/"+o.id:o.s==="p"?"https://paypayfleamarket.yahoo.co.jp/item/"+o.id:o.sh?"https://jp.mercari.com/shops/product/"+o.id:"https://jp.mercari.com/item/"+o.id;
+const geser=(d,n)=>tgl(Date.parse(d+"T12:00:00+07:00")+n*864e5), diskon=o=>o.o?Math.round((1-o.p/o.o)*100):0, buka=o=>!o.a||o.e*1e3>Date.now();
+const dua=n=>String(n).padStart(2,"0");
+function mundur(e){const d=Math.floor((e*1e3-Date.now())/1e3);if(d<=0)return["Sudah tutup",1];const h=Math.floor(d/86400);return[(h?h+" hari ":"")+[Math.floor(d%86400/3600),Math.floor(d%3600/60),d%60].map(dua).join(":"),d<3600]}
+const hitung=o=>{const s=mundur(o.e);return `<span class="hit${s[1]?" dekat":""}" data-e="${Number(o.e)}">${s[0]}</span>`};
+const ikon=s=>`<img class="ikon" src="${IK[s]}" alt="${SRC[s]}" title="${SRC[s]}">`;
+const foto=(o,isi="")=>{if(o.nf)return `<span class="foto">Foto tidak tersedia${isi}</span>`;const p=o.k0%48;return `<span class="foto" style="background-image:url(foto/${Math.floor(o.k0/48)}.jpg);background-position:${p%8/7*100}% ${Math.floor(p/8)/5*100}%">${isi}</span>`};
+const borong=o=>"Borongan"+(o.q?` ${Number(o.q)} pcs`:"");
+const ongkir=k=>k===0?"Ongkir gratis":k>0?"+ ongkir "+yen(k):k===-2?"Ongkir ditanggung pembeli":"Ongkir belum dicantumkan";
+const bin=o=>`<button type="button" class="bin" data-f="${esc(o.id)}" aria-pressed="${fav.includes(o.id)}" aria-label="Favorit">${ic("bintang")}</button>`;
+const harga=o=>`${o.o?`<p><del>${yen(o.o)}</del> ${diskon(o)>0?`<span class="off">−${diskon(o)}%</span>`:""}</p>`:""}<p class="hrg">${o.a?"<small>Saat ini</small> ":""}${yen(o.p)}</p>`;
+const kartu=o=>`<article><a href="#lot-${esc(o.id)}">${foto(o,(o.b?`<span class="lencana">${borong(o)}</span>`:"")+ikon(o.s))}<div class="data"><h2 class="j"${st.bhs==="j"?' lang="ja"':""}>${esc(st.bhs==="j"?o.t:o.i)}</h2>${harga(o)}<p class="kecil">${ongkir(o.k)}</p><p class="baris">${o.a?`<span>${ic("palu")}${Number(o.n||0)} bid</span><span>${ic("jam")}${hitung(o)}</span>`:"Harga tetap"}</p></div></a>${bin(o)}</article>`;
+const URUT={dekat:(a,b)=>(a.a?a.e:9e12-a.l)-(b.a?b.e:9e12-b.l),baru:(a,b)=>b.l-a.l,murah:(a,b)=>a.p-b.p,mahal:(a,b)=>b.p-a.p,bid:(a,b)=>(b.n||0)-(a.n||0),diskon:(a,b)=>diskon(b)-diskon(a)};
+function cari(){
+ const q=st.cari.normalize("NFKC").toLowerCase().split(/\s+/).filter(Boolean), kini=tgl(Date.now()), awal=geser(kini,-6);
+ const F={merek:o=>!st.merek.length||o.m.some(k=>st.merek.includes(k)),isi:o=>!st.isi||(st.isi==="b")===!!o.b,src:o=>st.src.includes(o.s),jual:o=>!st.jual||(st.jual==="a")===!!o.a,hari:o=>!st.hari||(st.hari==="lama"?!o.a&&o.d<awal:o.d===st.hari)};
+ const inti=data.filter(o=>buka(o)&&(st.urut!=="diskon"||o.o)&&q.every(k=>o.x.includes(k)));
+ const tanpa=x=>inti.filter(o=>Object.keys(F).every(k=>k===x||F[k](o)));
+ const bm=tanpa("merek");$("merek").innerHTML=`<button type="button" data-v="" aria-pressed="${!st.merek.length}">Semua merek</button>`+Object.entries(MEREK).map(([k,l])=>`<button type="button" data-v="${k}" aria-pressed="${st.merek.includes(k)}">${l} <small>${rb(bm.filter(o=>o.m.includes(k)).length)}</small></button>`).join("");
+ const bj=tanpa("jual"),na=bj.filter(o=>o.a).length;$("tab").innerHTML=Object.entries(JUAL).map(([k,l])=>`<button type="button" data-v="${k}" aria-pressed="${st.jual===k}"><b>${l}</b><small>${rb(k===""?bj.length:k==="a"?na:bj.length-na)} listing</small></button>`).join("");
+ const bi=tanpa("isi"),nb=bi.filter(o=>o.b).length;$("isi").innerHTML=Object.entries(ISI).map(([k,l])=>`<option value="${k}">${l} (${rb(k===""?bi.length:k==="b"?nb:bi.length-nb)})</option>`).join("");$("isi").value=st.isi;
+ const n={};let lama=0;for(const o of tanpa("hari"))if(!o.a&&o.d<awal)lama++;else n[o.d]=(n[o.d]||0)+1;
+ if(st.hari&&st.hari!=="lama")n[st.hari]??=0;n[kini]??=0;
+ const op=d=>{const t=new Date(d+"T12:00:00+07:00").toLocaleDateString("id-ID",{...TZ,weekday:"long",day:"numeric",month:"short"});return `<option value="${d}">${d===kini?"Hari ini":t} (${rb(n[d])})</option>`}, ds=Object.keys(n).sort();
+ $("hari").innerHTML='<option value="">Semua hari</option>'+ds.filter(d=>d>=kini).map(op).join("")+ds.filter(d=>d<kini).reverse().map(op).join("")+(lama||st.hari==="lama"?`<option value="lama">Lebih lama (${rb(lama)})</option>`:"");$("hari").value=st.hari;
+ $("urut").value=st.urut;const nf=st.src.length<3?1:0;$("saring").innerHTML=ic("atur")+"Filter"+(nf?` (${nf})`:"");
+ $("lihat").innerHTML=st.lihat==="kisi"?ic("daf")+"Lihat sebagai daftar, judul lebih panjang":ic("kisi")+"Lihat sebagai kotak foto";
+ const hasil=inti.filter(o=>Object.values(F).every(f=>f(o))).sort(URUT[st.urut]||URUT.dekat);
+ $("ket").textContent=hasil.length?rb(hasil.length)+" listing"+(st.hari?", lelang menurut hari tutup, harga tetap menurut hari dipasang":""):"Tidak ada listing yang cocok. Coba hari, merek, atau isi yang lain.";
+ $("daftar").className="kisi"+(st.lihat==="kisi"?"":" daftar");$("daftar").innerHTML=hasil.slice(0,batas).map(kartu).join("");
+ $("lagi").hidden=hasil.length<=batas;$("pakai").textContent=`Tampilkan ${rb(hasil.length)} listing`;tulis(KEY,st);
+}
+function favorit(){const f=fav.map(i=>peta.get(i)).filter(Boolean),h=fav.length-f.length;$("fav").innerHTML=f.map(kartu).join("");$("favk").textContent=(f.length?`${f.length} lot favorit`:"Belum ada favorit yang masih buka. Ketuk bintang di foto untuk menyimpan lot.")+(h?` ${h} favorit lama sudah tidak ada di data terbaru.`:"")}
+const LAYAR={cari,favorit};
+function detail(o){
+ const T=o.t.normalize("NFKC"), m=T.match(/\b[0-9][0-9A-Z]{3}-[0-9A-Z]{4}\b/i)?.[0]||T.match(/\b(?:SB|SA|SR|SN|SK|SS|SP)[A-Z]{1,2}\d{3}\b/i)?.[0], mk=o.m.filter(k=>k!=="s")[0], q=encodeURIComponent(m?"Seiko "+m:mk?MEREK[mk]:"");
+ const br=[["Jenis",o.a?"Lelang":"Harga tetap"],["Isi",o.b?borong(o):"Satuan"],["Merek di judul",o.m.map(k=>MEREK[k]).join(", ")]];
+ if(o.a)br.unshift(["Sisa waktu",hitung(o)],["Tutup (WIB)",waktu(o.e*1e3)],["Jumlah bid",Number(o.n||0)]);else br.unshift(["Dipasang (WIB)",waktu(o.l*1e3)]);if(o.bn)br.unshift(["Beli langsung",yen(o.bn)]);
+ $("det").innerHTML=`<div class="atas"><button class="polos" id="balik" type="button" style="color:inherit">${ic("kiri")}Kembali</button><b>${ikon(o.s)}</b>${bin(o)}</div>
+<div class="det">${foto(o,o.b?`<span class="lencana">${borong(o)}</span>`:"")}<div><h2>${esc(o.i)}</h2><p class="kecil" lang="ja" style="margin-top:6px">${esc(o.t)}</p>${harga(o)}<p>${ongkir(o.k)}</p><p class="kecil">Harga per ${waktu(AT)} WIB</p>
+<dl>${br.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
+<h3>Cek harga pasar</h3><div class="cek">${q?`<a class="t" target="_blank" rel="noopener" href="https://www.ebay.com/sch/i.html?_nkw=${q}&LH_Sold=1&LH_Complete=1">eBay Sold</a><a class="t" target="_blank" rel="noopener" href="https://www.chrono24.com/search/index.htm?query=${q}">Chrono24</a>`:""}<a class="t" target="_blank" rel="noopener" href="https://lens.google.com/uploadbyurl?url=${encodeURIComponent(o.f)}">Google Lens</a></div><p class="kecil">${m?`Dicari dengan kode ${esc(m)}.`:mk?`Kode model tidak ada di judul, jadi dicari dengan nama ${MEREK[mk]} saja.`:"Kode model tidak ada di judul, jadi cari lewat foto dulu."}</p>
+<div class="beli"><button type="button" class="segar">Perbarui</button><a class="t utama" target="_blank" rel="noopener" href="${esc(link(o))}">Buka di ${SRC[o.s]}</a></div></div></div>`;
+}
+function rute(){
+ const h=location.hash.slice(1), o=h.startsWith("lot-")&&peta.get(h.slice(4)), terbuka=!$("lap").hidden;
+ if(o){fokus??=document.activeElement;detail(o);$("lap").hidden=false;$("lap").scrollTop=0;document.body.classList.add("kunci");$("balik").focus({preventScroll:true});if(!$("daftar").children.length)cari()}
+ else{const v=h==="favorit"?h:"cari",pindah=v!==layar;layar=v;$("lap").hidden=true;document.body.classList.remove("kunci");$("v-cari").hidden=v!=="cari";$("v-favorit").hidden=v!=="favorit";if(!terbuka||pindah||v==="favorit")LAYAR[v]();if(pindah&&!terbuka)scrollTo(0,0);if(terbuka)fokus?.focus?.({preventScroll:true});fokus=null}
+ $("nav").innerHTML=[["cari","lup","Cari"],["favorit","bintang","Favorit"]].map(([k,i,l])=>`<button type="button" data-n="${k}" aria-pressed="${k===layar}">${ic(i)}${l}</button>`).join("");
+}
+const pergi=v=>{if(location.hash.slice(1)===v||(v==="cari"&&!location.hash))rute();else location.hash=v};
+const ulangi=()=>{batas=40;cari()}, tukar=(a,v)=>a.includes(v)?a.filter(x=>x!==v):[...a,v];
+function saringan(){$("grp").innerHTML=`<h3>Sumber</h3><div class="pil">${Object.entries(SRC).map(([k,l])=>`<button type="button" data-g="src" data-v="${k}" aria-pressed="${st.src.includes(k)}"><img class="ikon" src="${IK[k]}" alt="">${l}</button>`).join("")}</div><h3>Bahasa judul</h3><div class="pil">${[["i","Indonesia"],["j","Jepang"]].map(([k,l])=>`<button type="button" data-g="bhs" data-v="${k}" aria-pressed="${st.bhs===k}">${l}</button>`).join("")}</div>`}
+let jp;const pesan=t=>{$("pesan").textContent=t;$("pesan").hidden=false;clearTimeout(jp);jp=setTimeout(()=>{$("pesan").hidden=true},6000)};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.f){const i=b.dataset.f;fav=fav.includes(i)?fav.filter(x=>x!==i):[i,...fav];tulis(KF,fav);document.querySelectorAll(".bin").forEach(x=>{if(x.dataset.f===i)x.setAttribute("aria-pressed",fav.includes(i))});if(layar==="favorit")favorit()}
+ else if(b.dataset.n)pergi(b.dataset.n);
+ else if(b.id==="balik"){if(masuk)history.back();else pergi(layar)}
+ else if(b.classList.contains("segar"))pesan(`Simulasi ini memakai data ${waktu(AT)} WIB. Di versi aslinya, tombol ini mengambil bid dan harga terbaru.`)});
+addEventListener("hashchange",()=>{masuk=true;rute()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("lap").hidden)$("balik").click()});
+const grup=(id,f)=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const x=$(id).scrollLeft,{v,g}=b.dataset;f(v,g);ulangi();if(id==="grp")saringan();$(id).scrollLeft=x;[...$(id).querySelectorAll("button")].find(c=>c.dataset.v===v&&c.dataset.g===g)?.focus({preventScroll:true})});
+grup("merek",v=>{st.merek=v?tukar(st.merek,v):[]});grup("tab",v=>{st.jual=v});
+grup("grp",(v,g)=>{if(g==="src")st.src=tukar(st.src,v).length?tukar(st.src,v):[v];else st.bhs=v});
+for(const k of ["isi","hari","urut"])$(k).addEventListener("change",e=>{st[k]=e.target.value;ulangi()});
+$("lihat").addEventListener("click",()=>{st.lihat=st.lihat==="kisi"?"daftar":"kisi";cari()});
+$("saring").addEventListener("click",()=>{saringan();$("dlg").showModal()});$("pakai").addEventListener("click",()=>$("dlg").close());
+$("ulang").addEventListener("click",()=>{st={...AWAL,lihat:st.lihat};$("cari").value="";ulangi();saringan()});
+$("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
+$("cari").value=st.cari;const ketik=()=>{st.cari=$("cari").value;batas=40;if(layar==="cari")cari();else{pergi("cari")}};
+$("cari").addEventListener("input",ketik);$("fc").addEventListener("submit",e=>{e.preventDefault();ketik();$("cari").blur()});
+$("lagi").addEventListener("click",()=>{batas+=40;cari()});
+setInterval(()=>{if(!document.hidden)document.querySelectorAll("[data-e]").forEach(s=>{const [t,d]=mundur(+s.dataset.e);if(s.textContent!==t)s.textContent=t;s.classList.toggle("dekat",!!d)})},1000);
+fetch("seiko.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{data=j.map((o,k)=>({...o,k0:k,d:tgl((o.a?o.e:o.l)*1e3),x:(o.id+" "+o.t+" "+o.i).normalize("NFKC").toLowerCase()}));peta=new Map(data.map(o=>[o.id,o]));
+ if(st.hari&&st.hari!=="lama"&&!data.some(o=>o.d===st.hari&&buka(o)))st.hari="";
+ $("info").textContent=`Data ${waktu(AT)} WIB`;rute()}).catch(e=>{console.error(e);$("info").textContent="Data gagal dimuat. Muat ulang halaman ini."});
+}
+</script>
+</body>
+</html>

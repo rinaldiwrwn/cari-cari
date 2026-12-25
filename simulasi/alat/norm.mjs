@@ -4,7 +4,7 @@ const W=new Set([23260,23264,23268,23272]),MC=new Set(["414","415","419","265","
 const bad=/ベルトのみ|文字盤のみ|空箱|箱のみ|ケースのみ|ムーブメントのみ|部品のみ|裏蓋のみ|カタログ|置時計|掛時計|掛け時計|目覚|置き時計|懐中時計のみ|ストップウォッチ|工具|取扱説明書|パッキン|風防のみ|替えベルト|バネ棒|WATCH PARTS|純正部品|コマのみ|風防.*(枚|まとめ)|懐中時計.*パーツ|リューズのみ|針のみ|調整用部品|予備コマ|調整コマ|余りコマ用|エンドピース|修理交換用|修理部品|修理用|巻真|揺動レバー|純正 ?コマ|値札|ディスプレイスタンド/i;
 const bulk=t=>{t=N(t);if(/ペア/.test(t)&&!/まとめ/.test(t))return false;return /まとめ|大量/.test(t)||[...t.matchAll(/(\d{1,3})\s*(?:本|点)\s*(?:セット|組|入|ジャンク|動作|!|$)/g)].some(m=>+m[1]>=2)};
 const qty=t=>{const q=[...N(t).matchAll(/(\d{1,3})\s*(?:本|点|個)/g)].map(m=>+m[1]).filter(x=>x>1&&x<=500);return q.length?Math.max(...q):null};
-const out=[];const add=o=>{if(!/seiko|セイコー/i.test(N(o.t))||bad.test(N(o.t)))return;o.b=bulk(o.t)?1:0;if(o.b){const q=qty(o.t);if(q)o.q=q}for(const k in o)if(o[k]===undefined||o[k]===null)delete o[k];out.push(o)};
+const out=[];const MR={s:/seiko|セイコー/i,f:/favre|ファーブル[ ・=-]?ル?ーバ/i,j:/juvenia|ジュ[ベべ]ニア|ジュヴェニア/i};const add=o=>{const m=Object.keys(MR).filter(k=>MR[k].test(N(o.t)));if(!m.length||bad.test(N(o.t)))return;o.m=m;o.b=bulk(o.t)?1:0;if(o.b){const q=qty(o.t);if(q)o.q=q}for(const k in o)if(o[k]===undefined||o[k]===null)delete o[k];out.push(o)};
 const now=Date.parse(raw.at),S=x=>Math.round(Date.parse(x)/1000);
 for(const i of Object.values(raw.y)){if(!i.categoryPath.some(c=>W.has(c.id))||Date.parse(i.endTime)<now)continue;
  const f=i.isFixedPrice,old=i.lastInitPriceNoTax;
