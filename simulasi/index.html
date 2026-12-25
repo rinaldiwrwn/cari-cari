@@ -81,6 +81,18 @@ details{margin-top:24px;color:var(--soft);font-size:14px}summary{min-height:44px
 .det .rel .foto{flex:0 0 100%;width:100%;margin:0;border-radius:0;scroll-snap-align:center;scroll-snap-stop:always}
 .pn{position:absolute;top:calc(50% - 22px);width:44px;padding:0;border-radius:50%;background:#1d2528b3;color:#fff;display:grid;place-items:center}.kr{left:10px}.kn{right:10px}.kn svg{rotate:180deg}
 .hal{position:absolute;left:50%;translate:-50% 0;bottom:12px;background:#1d2528cc;color:#fff;border-radius:10px;font-size:14px;padding:3px 11px;font-variant-numeric:tabular-nums}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d2528' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;background-size:20px;padding-right:32px;height:44px}
+.jdl select{padding-right:30px}
+#bar{position:fixed;z-index:6;inset:0 0 auto;background:var(--bg);box-shadow:0 2px 12px #1d252822;padding-block:8px;transition:transform .2s,visibility .2s}
+#bar:not(.ada){transform:translateY(-110%);visibility:hidden}
+#bar .w{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px}
+#bar button{min-height:48px;border-radius:16px}
+#ubah{display:flex;align-items:center;gap:10px;text-align:left}#ubah span{flex:1;line-height:1.25}
+#ubah b,#ubah small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}#ubah small{font-size:13px;color:var(--soft)}
+.dlgpilih{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 22px}.dlgpilih label{font-size:13px;color:var(--soft)}.dlgpilih select{width:100%;margin-top:4px;color:var(--ink);font-size:16px}
+dialog #pakai{position:sticky;bottom:0}
+@media(prefers-reduced-motion:reduce){#bar{transition:none}}
+.lencana~.nfoto{bottom:36px}
 </style>
 </head>
 <body>
@@ -99,8 +111,9 @@ details{margin-top:24px;color:var(--soft);font-size:14px}summary{min-height:44px
 </defs></svg>
 <header class="w">
   <div class="atas"><div><h1>Cari jam</h1><p class="kecil" id="info">Memuat listing…</p></div><div class="kanan"><div class="saklar" id="bhs" role="group" aria-label="Bahasa judul"></div><button class="kotak segar" type="button" aria-label="Perbarui harga"><svg><use href="#segar"/></svg></button></div></div>
-  <form class="cari" id="fc"><label><svg><use href="#lup"/></svg><input id="cari" type="search" enterkeyhint="search" placeholder="Cari di judul, misalnya 5606" aria-label="Cari di judul"></label><button id="saring" class="kotak" type="button" aria-label="Filter sumber"><svg><use href="#atur"/></svg><span id="nf" hidden></span></button></form>
+  <form class="cari" id="fc"><label><svg><use href="#lup"/></svg><input id="cari" type="search" enterkeyhint="search" placeholder="Cari di judul, misalnya 5606" aria-label="Cari di judul"></label><button id="saring" class="kotak" type="button" aria-label="Semua filter"><svg><use href="#atur"/></svg><span id="nf" hidden></span></button></form>
 </header>
+<div id="bar"><div class="w"><button id="ubah" type="button"><svg><use href="#atur"/></svg><span><b id="bar1"></b><small id="bar2"></small></span></button><button id="naik" class="kotak" type="button" style="width:48px" aria-label="Kembali ke atas"><svg style="rotate:90deg"><use href="#kiri"/></svg></button></div></div>
 <main class="w">
   <section id="v-cari">
     <div class="merek" id="merek" role="group" aria-label="Merek, bisa pilih lebih dari satu"></div>
@@ -109,11 +122,12 @@ details{margin-top:24px;color:var(--soft);font-size:14px}summary{min-height:44px
       <select id="isi" aria-label="Borongan atau satuan"></select><select id="hari" aria-label="Hari"></select>
 
     </div>
-    <div class="jdl"><h2 id="ket" aria-live="polite"></h2><select id="urut" aria-label="Urutan"><option value="dekat">Tutup duluan</option><option value="baru">Baru dipasang</option><option value="murah">Termurah</option><option value="mahal">Termahal</option><option value="bid">Bid terbanyak</option><option value="diskon">Turun harga</option><option value="galeri">Contoh foto lengkap</option></select></div><p id="ket2" class="kecil" style="margin-bottom:10px"></p><div class="kisi" id="daftar"></div><button id="lagi" type="button" hidden>Tampilkan lagi</button>
+    <div class="jdl" id="hasil"><h2 id="ket" aria-live="polite"></h2><select id="urut" aria-label="Urutan"><option value="dekat">Tutup duluan</option><option value="baru">Baru dipasang</option><option value="murah">Termurah</option><option value="mahal">Termahal</option><option value="bid">Bid terbanyak</option><option value="diskon">Turun harga</option><option value="galeri">Contoh foto lengkap</option></select></div><p id="ket2" class="kecil" style="margin-bottom:10px"></p><div class="kisi" id="daftar"></div><button id="lagi" type="button" hidden>Tampilkan lagi</button>
     <details><summary>Tentang data ini</summary><ul>
       <li>Listing asli, tapi bid dan harga berhenti di waktu pengambilan data. Hitung mundur tetap berjalan.</li>
       <li>Seiko adalah sebagian listing. Favre Leuba dan Juvenia diambil dari semua hasil pencarian yang judulnya memuat nama merek.</li>
       <li>Hari pada lelang adalah hari tutup, pada harga tetap adalah hari dipasang. Semua waktu WIB.</li>
+      <li>Listing suku cadang dan aksesori disembunyikan. Lot jam utuh yang dijual untuk diambil part-nya tetap tampil.</li>
       <li>Ongkir adalah kirim di dalam Jepang dan bisa berbeda menurut tujuan.</li>
       <li>Harga coret adalah harga pemasangan sebelumnya di Yahoo. Mercari dan PayPay tidak menampilkannya di hasil pencarian.</li>
       <li>Judul Indonesia dibuat dari kamus istilah jam, jadi sebagian kata masih Jepang atau kaku.</li>
@@ -164,9 +178,10 @@ function cari(){
  if(st.hari&&st.hari!=="lama")n[st.hari]??=0;n[kini]??=0;
  const op=d=>{const t=new Date(d+"T12:00:00+07:00").toLocaleDateString("id-ID",{...TZ,weekday:"long",day:"numeric",month:"short"});return `<option value="${d}">${d===kini?"Hari ini":t} (${rb(n[d])})</option>`}, ds=Object.keys(n).sort();
  $("hari").innerHTML='<option value="">Semua hari</option>'+ds.filter(d=>d>=kini).map(op).join("")+ds.filter(d=>d<kini).reverse().map(op).join("")+(lama||st.hari==="lama"?`<option value="lama">Lebih lama (${rb(lama)})</option>`:"");$("hari").value=st.hari;
- $("urut").value=st.urut;$("nf").hidden=st.src.length===3;$("nf").textContent=st.src.length;$("saring").setAttribute("aria-label",`Filter sumber, ${st.src.length} dari 3 dipilih`);bahasa();
+ $("urut").value=st.urut;$("nf").hidden=st.src.length===3;$("nf").textContent=st.src.length;$("saring").setAttribute("aria-label",`Semua filter, ${st.src.length} dari 3 sumber dipilih`);bahasa();
+ const bersih=x=>x.selectedOptions[0]?.textContent.replace(/ \([\d.]+\)$/,"")||"";$("bar2").textContent=[st.merek.map(k=>MEREK[k]).join(", ")||"Semua merek",st.isi?ISI[st.isi]:"",st.jual?JUAL[st.jual]:"",st.hari?bersih($("hari")):"",st.src.length<3?st.src.map(k=>SRC[k]).join(", "):"",st.cari?`"${st.cari}"`:"",bersih($("urut"))].filter(Boolean).join(" · ");
  const hasil=inti.filter(o=>Object.values(F).every(f=>f(o))).sort(URUT[st.urut]||URUT.dekat);
- $("ket").textContent=rb(hasil.length)+" listing";$("ket2").textContent=!hasil.length?"Tidak ada yang cocok. Coba hari, merek, atau isi yang lain.":st.hari?"Lelang menurut hari tutup, harga tetap menurut hari dipasang.":"";$("ket2").hidden=!$("ket2").textContent;
+ $("ket").textContent=$("bar1").textContent=rb(hasil.length)+" listing";$("ket2").textContent=!hasil.length?"Tidak ada yang cocok. Coba hari, merek, atau isi yang lain.":st.hari?"Lelang menurut hari tutup, harga tetap menurut hari dipasang.":"";$("ket2").hidden=!$("ket2").textContent;
  $("daftar").innerHTML=hasil.slice(0,batas).map(kartu).join("");
  $("lagi").hidden=hasil.length<=batas;$("pakai").textContent=`Tampilkan ${rb(hasil.length)} listing`;tulis(KEY,st);
 }
@@ -199,11 +214,13 @@ function rute(){
  const h=location.hash.slice(1), o=h.startsWith("lot-")&&peta.get(h.slice(4)), terbuka=!$("lap").hidden;
  if(o){fokus??=document.activeElement;detail(o);$("lap").hidden=false;$("lap").scrollTop=0;if(o.g)pasangGaleri(o.g[1]);document.body.classList.add("kunci");$("balik").focus({preventScroll:true});if(!$("daftar").children.length)cari()}
  else{const v=h==="favorit"?h:"cari",pindah=v!==layar;layar=v;$("lap").hidden=true;document.body.classList.remove("kunci");$("v-cari").hidden=v!=="cari";$("v-favorit").hidden=v!=="favorit";if(!terbuka||pindah||v==="favorit")LAYAR[v]();if(pindah&&!terbuka)scrollTo(0,0);if(terbuka)fokus?.focus?.({preventScroll:true});fokus=null}
- $("nav").innerHTML=[["cari","lup","Cari"],["favorit","hati","Favorit"]].map(([k,i,l])=>`<button type="button" data-n="${k}" aria-pressed="${k===layar}">${ic(i)}${l}</button>`).join("");
+ bilah();$("nav").innerHTML=[["cari","lup","Cari"],["favorit","hati","Favorit"]].map(([k,i,l])=>`<button type="button" data-n="${k}" aria-pressed="${k===layar}">${ic(i)}${l}</button>`).join("");
 }
 const pergi=v=>{if(location.hash.slice(1)===v||(v==="cari"&&!location.hash))rute();else location.hash=v};
 const ulangi=()=>{batas=40;cari()}, tukar=(a,v)=>a.includes(v)?a.filter(x=>x!==v):[...a,v];
-function saringan(){$("grp").innerHTML=`<h3>Sumber</h3><div class="pil">${Object.entries(SRC).map(([k,l])=>`<button type="button" data-g="src" data-v="${k}" aria-pressed="${st.src.includes(k)}"><img class="ikon" src="${IK[k]}" alt="">${l}</button>`).join("")}</div>`}
+function saringan(){const pil=(g,p,cek,gb)=>`<div class="pil">${Object.entries(p).map(([k,l])=>`<button type="button" data-g="${g}" data-v="${k}" aria-pressed="${cek(k)}">${gb?`<img class="ikon" src="${IK[k]}" alt="">`:""}${l}</button>`).join("")}</div>`,sel=(k,l)=>`<label>${l}<select data-k="${k}">${$(k).innerHTML}</select></label>`;
+ $("grp").innerHTML=`<h3>Merek</h3>${pil("merek",{"":"Semua",...MEREK},k=>k?st.merek.includes(k):!st.merek.length)}<h3>Isi</h3>${pil("isi",ISI,k=>st.isi===k)}<h3>Jenis</h3>${pil("jual",JUAL,k=>st.jual===k)}<div class="dlgpilih">${sel("hari","Hari")}${sel("urut","Urutan")}</div><h3>Sumber</h3>${pil("src",SRC,k=>st.src.includes(k),1)}`;
+ $("grp").querySelectorAll("select").forEach(x=>{x.value=st[x.dataset.k]})}
 let jp;const pesan=t=>{$("pesan").textContent=t;$("pesan").hidden=false;clearTimeout(jp);jp=setTimeout(()=>{$("pesan").hidden=true},6000)};
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.f){const i=b.dataset.f;fav=fav.includes(i)?fav.filter(x=>x!==i):[i,...fav];tulis(KF,fav);document.querySelectorAll(".bin").forEach(x=>{if(x.dataset.f===i)x.setAttribute("aria-pressed",fav.includes(i))});if(layar==="favorit")favorit()}
@@ -215,18 +232,25 @@ addEventListener("hashchange",()=>{masuk=true;rute()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("lap").hidden)$("balik").click()});
 const grup=(id,f)=>$(id).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const x=$(id).scrollLeft,{v,g}=b.dataset;f(v,g);ulangi();if(id==="grp")saringan();$(id).scrollLeft=x;[...$(id).querySelectorAll("button")].find(c=>c.dataset.v===v&&c.dataset.g===g)?.focus({preventScroll:true})});
 grup("merek",v=>{st.merek=v?tukar(st.merek,v):[]});grup("tab",v=>{st.jual=v});
-grup("grp",v=>{st.src=tukar(st.src,v).length?tukar(st.src,v):[v]});
+grup("grp",(v,g)=>{if(g==="src")st.src=tukar(st.src,v).length?tukar(st.src,v):[v];else if(g==="merek")st.merek=v?tukar(st.merek,v):[];else st[g]=v});
+$("grp").addEventListener("change",e=>{const k=e.target.dataset.k;if(!k)return;st[k]=e.target.value;ulangi();saringan();$("grp").querySelector(`[data-k="${k}"]`).focus()});
+const bukaFilter=()=>{saringan();sebelumFilter=JSON.stringify(st);$("dlg").showModal();$("dlg").scrollTop=0};let sebelumFilter="";
+$("ubah").addEventListener("click",bukaFilter);$("naik").addEventListener("click",()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"instant":"smooth"}));
+// kalau filter berubah, mulai lagi dari hasil pertama; kalau tidak, posisi scroll tetap
+$("dlg").addEventListener("close",()=>{if(JSON.stringify(st)!==sebelumFilter&&layar==="cari")scrollTo({top:Math.max(0,$("hasil").getBoundingClientRect().top+scrollY-74),behavior:"instant"});bilah()});
+const bilah=()=>$("bar").classList.toggle("ada",layar==="cari"&&$("hasil").getBoundingClientRect().bottom<90);
+addEventListener("scroll",bilah,{passive:true});
 $("bhs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.bhs=b.dataset.v;cari();if(layar==="favorit")favorit();$("bhs").querySelector("[aria-pressed=true]").focus()});
 async function salinLink(o){const u=link(o);let ok=false;try{await navigator.clipboard.writeText(u);ok=true}catch{const t=document.createElement("textarea");t.value=u;t.style.cssText="position:fixed;top:0;opacity:0";document.body.append(t);t.select();try{ok=document.execCommand("copy")}catch{}t.remove()}pesan(ok?"Link disalin":"Browser menolak menyalin. Linknya: "+u)}
 for(const k of ["isi","hari","urut"])$(k).addEventListener("change",e=>{st[k]=e.target.value;ulangi()});
-$("saring").addEventListener("click",()=>{saringan();$("dlg").showModal()});$("pakai").addEventListener("click",()=>$("dlg").close());
+$("saring").addEventListener("click",bukaFilter);$("pakai").addEventListener("click",()=>$("dlg").close());
 $("ulang").addEventListener("click",()=>{st={...AWAL,bhs:st.bhs};$("cari").value="";ulangi();saringan()});
 $("dlg").addEventListener("click",e=>{if(e.target===$("dlg"))$("dlg").close()});
 $("cari").value=st.cari;const ketik=()=>{st.cari=$("cari").value;batas=40;if(layar==="cari")cari();else{pergi("cari")}};
 $("cari").addEventListener("input",ketik);$("fc").addEventListener("submit",e=>{e.preventDefault();ketik();$("cari").blur()});
 $("lagi").addEventListener("click",()=>{batas+=40;cari()});
 setInterval(()=>{if(!document.hidden)document.querySelectorAll("[data-e]").forEach(s=>{const [t,d]=mundur(+s.dataset.e);if(s.textContent!==t)s.textContent=t;s.classList.toggle("dekat",!!d)})},1000);
-fetch("seiko.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{data=j.map((o,k)=>({...o,k0:k,d:tgl((o.a?o.e:o.l)*1e3),x:(o.id+" "+o.t+" "+o.i).normalize("NFKC").toLowerCase()}));peta=new Map(data.map(o=>[o.id,o]));for(const k in MEREK)wajah[k]=data.filter(o=>!o.b&&!o.nf&&o.m.length===1&&o.m[0]===k).sort((a,b)=>(b.n||0)-(a.n||0))[0];
+fetch("seiko.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{data=j.map((o,k)=>({...o,k0:k,d:tgl((o.a?o.e:o.l)*1e3),x:(o.id+" "+o.t+" "+o.i).normalize("NFKC").toLowerCase()}));data=data.filter(o=>!o.z);peta=new Map(data.map(o=>[o.id,o]));for(const k in MEREK)wajah[k]=data.filter(o=>!o.b&&!o.nf&&o.m.length===1&&o.m[0]===k).sort((a,b)=>(b.n||0)-(a.n||0))[0];
  if(st.hari&&st.hari!=="lama"&&!data.some(o=>o.d===st.hari&&buka(o)))st.hari="";
  $("info").textContent=`Data ${waktu(AT)} WIB`;rute()}).catch(e=>{console.error(e);$("info").textContent="Data gagal dimuat. Muat ulang halaman ini."});
 }
